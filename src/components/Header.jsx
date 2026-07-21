@@ -146,7 +146,7 @@ function Header() {
     </div>
   
     <div style={styles.headerArticle}>
-       <h2 style={styles.articleH1}>To-do List</h2>
+       <h2 style={styles.articleH1}>nex Task</h2>
        <p style={styles.articleP}>{time}</p>
     </div>
     
