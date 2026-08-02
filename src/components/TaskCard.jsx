@@ -6,7 +6,7 @@ import Alert from "./FloatingButton";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
 import "../App.css";
 
-function TaskCard({ limitedListcard }) {
+function TaskCard({ limitedListcard ,className}) {
     const [Data, setData] = useState(getData());
     const [openDeletmodal, setopenDeletemodal] = useState(false);
     const [showAlert, setShowAlert] = useState(false);
@@ -119,7 +119,7 @@ function TaskCard({ limitedListcard }) {
     if (!getDataLength > 0) {
         return <p className="tsk-empty">No List found ... create new list</p>;
     }
-    const taskList = limitedListcard ? Data.slice(0, 4) : Data;
+    const taskList = limitedListcard ? Data.slice(0, 5) : Data;
     return (
         <>
             {showAlert && (
@@ -152,7 +152,7 @@ function TaskCard({ limitedListcard }) {
                             to={`/ListDetails/${data.id}`}
                         >
                             <div
-                                className={`card ${activeIndex === index ? "active-card" : ""}`}
+                                className={`card ${activeIndex === index ? "active-card" : ""} ${className}`}
                                 key={data.id}
                                 id={data.id}
                                 onMouseEnter={() => setActiveIndex(index)}
