@@ -30,6 +30,7 @@ import { Link } from "react-router-dom";
 import { getData, saveData } from "../data/storage";
 import iconMap, { iconNames, iconsArr } from "../components/IconMap";
 import OptionRow from "../components/OptionRow";
+import Sidebar from '../components/Sidebar.jsx'
 import { useNavigate } from "react-router-dom";
 import React, { useState } from "react";
 import "../App.css";
@@ -298,7 +299,8 @@ function AddTask() {
         }
     }
 
-    return (
+    return (<div className='gn_wrapper'>
+        <Sidebar/> 
         <div className="ad-task-container">
             {/* Header */}
             <div className="header">
@@ -466,6 +468,7 @@ function AddTask() {
                     </>
                 )}
             </div>
+        </div>
         </div>
     );
 }

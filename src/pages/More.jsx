@@ -1,4 +1,5 @@
 import Navbar from "../components/Navbar.jsx"
+import Sidebar from '../components/Sidebar.jsx';
 import { IoMdNotificationsOutline } from "react-icons/io";
 import { GiImperialCrown } from "react-icons/gi";
 import { MdOutlineBackup } from "react-icons/md";
@@ -29,7 +30,8 @@ function MenuItem({name,icon}) {
 
 function More(){
   
-  return <> 
+  return <div className='gn_wrapper'>
+        <Sidebar/> 
          <section className="more-page-cont">
           <div className="mr-page-header">
            <div className="mr-userpic-cont">
@@ -103,6 +105,6 @@ function More(){
           </div>
          </section>
          <Navbar/>
-          </>
+          </div>
 }
 export default More;

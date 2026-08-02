@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-      import {
+import {
   BarChart,
   Bar,
   XAxis,
@@ -7,6 +7,7 @@ import { useParams } from "react-router-dom";
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import Sidebar from '../components/Sidebar.jsx'
 import Navbar from '../components/Navbar.jsx'
 const data = [
   { range: "Today", count: 5 },
@@ -35,9 +36,11 @@ var countUncompletedTask = unCompletedTask.length;
 var countCompletedTasks = CompletedTasks.length;
   var calParcentage = countTasks > 0 ? Math.round((countCompletedTasks / countTasks) * 100) : 0;
   
-  return  <> <section className="ldt-cont">
+  return  <div className='gn_wrapper'>
+      <Sidebar/> 
+      <section className="ldt-cont">
          {/* ldt-header section*/}
-    <header className="ldt-header">
+    <header className="ldt-header sta-header">
     <div className="ldt-header-icon">
     <Link className="ldt-header-link"
     to={`/ListDetails/${listItem.id}`}><FaArrowLeftLong/>
@@ -50,14 +53,14 @@ var countCompletedTasks = CompletedTasks.length;
        </header>
 
                      {/*ldt nav-bar*/}
-              <div className="ldt-nav-cont">
+              <div className="ldt-nav-cont ">
                 <Link style={{
                   borderBottomLeftRadius: "3px",
                   borderBottomRightRadius: "0px"
                 }} className="ltd-nav-link" to={`/ListDetails/${listItem.id}`} >
                 <div  className="ldt-nav-item"><h2 >Task({countTasks})</h2></div>
                  </Link>
-                  <Link style={{color:color,
+                  <Link  style={{color:color,
                   borderColor:color,
                 }} className="ltd-nav-link" to={`/Statistics/${listItem.id}`} >
                 <div className="ldt-nav-item"><h2>Statistics</h2></div>
@@ -104,32 +107,26 @@ var countCompletedTasks = CompletedTasks.length;
        {/*end of Overview section*/}
        
       {/* BarChart section*/}
-  <div
-  style={{
-    width: "100%",
-    height: "300px",
-    padding:"20px 0px"
-  }}
->
+  <div className='sta-chart-cont'>
   <h2
     style={{
       fontSize:"18px",
       fontWeight:"700",
       color: "black",
-      paddingTop: "20px",
-      paddingBottom: "15px",
       margin: 0,
     }}
   >
     Due Distribution
   </h2>
-  <ResponsiveContainer width="100%" height="80%">
+  <ResponsiveContainer className='sta-chart' width="100%" height="100%">
     <BarChart  data={data} barCategoryGap="15%">
       <XAxis dataKey="range" tick={{ fontSize: 10 }}/>
       <YAxis width={20} tickMargin={5} />
       <Tooltip />
       <Bar 
         dataKey="count"
+        barSize={40}
+        barCategoryGap='10%'
         fill={color}
         radius={[6, 6, 0, 0]}
       />
@@ -178,7 +175,7 @@ var countCompletedTasks = CompletedTasks.length;
            </section>
            {/* Navbar*/}
            <Navbar/>
-           </>
+           </div>
 }
 
 

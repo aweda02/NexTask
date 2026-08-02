@@ -15,6 +15,7 @@ import { getData } from "../data/storage";
 import { NavLink } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { FaArrowLeftLong } from "react-icons/fa6";
+import Sidebar from '../components/Sidebar.jsx'
 import DescriptionItem from "../components/DescriptionItem.jsx";
 import "../App.css";
 import OptionRow from "../components/OptionRow";
@@ -37,7 +38,8 @@ function TaskDetails() {
         subTasks
     } = currentTask;
 
-    return (
+    return (<div className='gn_wrapper'>
+        <Sidebar/> 
         <div className="td-task-container">
             {/* Header */}
             <div className="td-header">
@@ -67,7 +69,7 @@ function TaskDetails() {
             </div>
 
             {/* List */}
-            <div className="list-section ad-list-section">
+            <div className="td-list-section ">
                 <OptionRow
                     icon={<FiBriefcase />}
                     title=""
@@ -103,6 +105,7 @@ function TaskDetails() {
             {/*Task details  subtask */}
             <div className="td-subtask-cont">
                 <h1>Substask</h1>
+                <div className="td-subtask-wrapper">
                 {subTasks?.map(item => (
                     <DescriptionItem
                         key={item.subTaskId}
@@ -111,6 +114,7 @@ function TaskDetails() {
                         layout="description"
                     />
                 ))}
+                </div>
                 <Link
                     className="myl-header-link"
                     to={`/addtask/subtask/${id}/${subId}`}
@@ -119,6 +123,7 @@ function TaskDetails() {
                 </Link>
             </div>
         </div>
+    </div>
     );
 }
 

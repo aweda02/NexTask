@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import Navbar from '../components/Navbar.jsx'
+import Navbar from '../components/Navbar.jsx';
+import Sidebar from '../components/Sidebar.jsx'
 import DescriptionItem from '../components/DescriptionItem.jsx';
 import { HiDotsHorizontal } from "react-icons/hi";
 import iconMap from "../components/IconMap.jsx";
@@ -23,7 +24,8 @@ var countCompletedTasks = CompletedTasks.length;
  var calParcentage = countTasks > 0 ? Math.round((countCompletedTasks / countTasks) * 100) : 0;
  const Icon = iconMap[listItem.icon] || RiCalendarTodoFill;
   
-  return <>
+  return <div className='gn_wrapper'>
+      <Sidebar/>
     <section className="ldt-cont">
          {/* ldt-header section*/}
     <header className="ldt-header">
@@ -94,6 +96,6 @@ var countCompletedTasks = CompletedTasks.length;
         </section>
                        {/* navbar*/}
              <Navbar/>
-             </>
+             </div>
 }
 export default ListDetails;
