@@ -3,6 +3,7 @@ import {
   Routes,
   Route,
 } from "react-router-dom";
+import {SidebarProvider} from './context/SidebarContext.jsx'
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import Dashboard from './pages/Dashboard.jsx'
 import Today from './pages/Today.jsx'
@@ -16,6 +17,7 @@ import TaskDetails from './pages/TaskDetails.jsx'
 function App() {
 
  return <>
+ <SidebarProvider>
 <Router>
    <ScrollToTop/>
       <Routes>
@@ -30,6 +32,7 @@ function App() {
          <Route path="/taskdetails/:id/:subId" element={<TaskDetails/>} />
       </Routes>
     </Router>
+    </SidebarProvider>
     </>
          
 }
