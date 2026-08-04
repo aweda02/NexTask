@@ -1,9 +1,10 @@
 import React, { useState } from "react";
+import {useSidebarContext} from '../context/SidebarContext.jsx'
 import { FaRegClock, FaPlus} from "react-icons/fa6";
 import { GrHomeRounded } from "react-icons/gr";
 import { FaRegCalendar } from "react-icons/fa";
 import { BsStars,BsFillLightningFill } from "react-icons/bs";
-import  {FiTrash2} from "react-icons/fi";
+import  {FiTrash2,FiX} from "react-icons/fi";
 import { Link } from "react-router-dom";
 
 
@@ -44,10 +45,14 @@ import "../App.css";
     }
   ]
   const [activeLink,setactiveLink] = useState(1)
-    return <section className="sidebar-cont">
+  // var mobileStyle = window.innerWidth <= 776;
+    const {isOpen,closeSideBar} = useSidebarContext()
+
+    return <section className={`sidebar-cont ${isOpen ? 'show-side-bar' :''}`}>
 
           {/* sidebar header */}
            <div className='sidebar-header'>
+            <FiX className='sidebar-close' onClick={()=>closeSideBar()}/>
              <div>
                <div className='sidebar-logo-cont'><BsFillLightningFill className='sidebar-logo'/></div>
                <h4>Nex Task</h4>

@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from "react";
+import {useSidebarContext} from '../context/SidebarContext.jsx'
 import { FaBell, FaUser } from "react-icons/fa";
 import {FiX} from "react-icons/fi";
+import Sidebar from '../components/Sidebar.jsx'
 import { GiHamburgerMenu } from "react-icons/gi";
 import { PiSlidersBold } from "react-icons/pi";
 import { IoIosSearch } from "react-icons/io";
 
-    var styles = {
+ var styles = {
     header:{
     display: "flex",
     width:'100%',
@@ -38,6 +40,7 @@ import { IoIosSearch } from "react-icons/io";
     width:'25px',
     height:'25px',
     borderRadius: '50%',
+    cursor:'pointer',
   },
   headerArticle:{
     width:"57%",
@@ -100,7 +103,7 @@ import { IoIosSearch } from "react-icons/io";
     backgroundColor:'rgba(70, 10, 120, 0.85)',
   },
   searchCont:{
-    display:"block",
+   display:"block",
     width:"100%",
     height:"60px",
     marginTop:"10px",
@@ -148,7 +151,7 @@ import { IoIosSearch } from "react-icons/io";
   
   }
 
-function Header() {
+function Clock({clockstyle}){
   function getCurrentDate() {
     const now = new Date();
 
@@ -180,22 +183,33 @@ function Header() {
     return () => clearInterval(interval);
 
   }, []);
+
+  return <p style={clockstyle}>{time}</p>
+}
+
+function Header() {
+  
   
   var userName = "Aweda Abdullahi"
-  var mobileStyle = window.innerWidth <= 576;
+  var mobileStyle = window.innerWidth <= 776;
   const [searchFix, setsearchFix] = useState('');
+  const {openSideBar,isOpen} = useSidebarContext()
+  console.log(isOpen);
+  
   
   return <>
   {mobileStyle  ? 
   (<>
+  {/* {openSideBar && (<Sidebar/>)} */}
   <header style={styles.header}>
-    <div style={styles.toggleCont}>
+    <div style={styles.toggleCont} onClick={()=>{openSideBar()}}>
     <GiHamburgerMenu style={styles.toggleBtn}/>
-    </div>
+    </div> 
   
     <div style={styles.headerArticle}>
        <h2 style={styles.articleH1}>nex Task</h2>
-       <p style={styles.articleP}>{time}</p>
+       {/* <p style={styles.articleP}>{time}</p> */}
+       <Clock clockstyle={styles.articleP}/>
     </div>
     
     <div style={styles.headerIcon}>
@@ -211,7 +225,8 @@ function Header() {
   <header style={styles.header2}>
     <div style={styles.headerArticle2}>
        <h2 style={styles.articleH12}>Nex Task</h2>
-       <p style={styles.articleP2}>{time}</p>
+       {/* <p style={styles.articleP2}>{time}</p> */}
+       <Clock clockstyle={styles.articleP2}/>
           </div>
           
     <div style={{width:'40%',display:'flex',gap:'10px',height:'100%',alignItems:'center',justifyContent:'space-between',}}>
