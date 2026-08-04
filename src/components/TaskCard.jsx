@@ -6,44 +6,48 @@ import Alert from "./FloatingButton";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
 import "../App.css";
 
-function TaskCard({ limitedListcard ,className}) {
+function TaskCard({ limitedListcard }) {
     const [Data, setData] = useState(getData());
     const [openDeletmodal, setopenDeletemodal] = useState(false);
     const [showAlert, setShowAlert] = useState(false);
+    const [menu, setMenu] = useState(false);
+    const [deleteId, setdeleteId] = useState(null);
+
     function deleteList(id) {
         const updatedData = Data.filter(item => item.id !== id);
         saveData(updatedData);
         setData(getData());
     }
 
-    function OpenMenu({ id }) {
-        return (
-            <div className="btn-OpenMenu">
-                <span></span>
-                <p
-                    className="edit-btn"
-                    style={{
-                        color: "black",
-                        padding: "10px",
-                        fontSize: "16px"
-                    }}
-                >
-                    <FiEdit2
-                        size={30}
-                        style={{
-                            color: "#7c6aed",
-                            padding: "5px",
-                            backgroundColor: "rgba(70, 10, 120, 0.25)",
-                            borderRadius: "3px"
-                        }}
-                    />
-                    Edit
-                </p>
+function OpenMenu({ id }) {
+return (
+    <div className="btn-OpenMenu">
+        <span></span>
+        <p
+            className="edit-btn"
+            style={{
+                color: "black",
+                padding: "10px",
+                fontSize: "16px"
+            }}
+        >
+            <FiEdit2
+                size={30}
+                style={{
+                    color: "#7c6aed",
+                    padding: "5px",
+                    backgroundColor: "rgba(70, 10, 120, 0.25)",
+                    borderRadius: "3px"
+                }}
+            />
+            Edit
+        </p>
                 <p
                     onClick={e => {
                         e.preventDefault();
                         e.stopPropagation();
                         setMenu(!menu);
+                        setdeleteId(id)
                         setopenDeletemodal(!openDeletmodal);
                     }}
                     className="delete-btn"
@@ -111,7 +115,6 @@ function TaskCard({ limitedListcard ,className}) {
     }
 
     var [activeIndex, setActiveIndex] = useState(null);
-    const [menu, setMenu] = useState(false);
     function clicktask(index) {
         setActiveIndex(index);
     }
@@ -128,7 +131,7 @@ function TaskCard({ limitedListcard ,className}) {
                     onClose={() => setShowAlert(false)}
                 />
             )}
-
+           {openDeletmodal && <DeleteModal id={deleteId} />}
             {taskList.map((data, index) => {
                 // const Icon = data.icon
                 const Icon = iconMap[data.icon];
@@ -145,14 +148,14 @@ function TaskCard({ limitedListcard ,className}) {
 
                 return (
                     <>
-                        {openDeletmodal && <DeleteModal id={data.id} />}
+                        {/* {openDeletmodal && <DeleteModal id={data.id} />} */}
                         <NavLink
                             key={data.id}
                             className="card-link"
                             to={`/ListDetails/${data.id}`}
                         >
                             <div
-                                className={`card ${activeIndex === index ? "active-card" : ""} ${className}`}
+                                className={`card ${activeIndex === index ? "active-card" : ""} `}
                                 key={data.id}
                                 id={data.id}
                                 onMouseEnter={() => setActiveIndex(index)}
