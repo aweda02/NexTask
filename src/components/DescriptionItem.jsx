@@ -1,8 +1,10 @@
 import CheckBox from "./CheckBox.jsx"
 import { NavLink } from "react-router-dom";
 import { FaStar } from "react-icons/fa"
-import { FaRegStar } from "react-icons/fa6";
+import { FaRegStar ,FaArrowUpRightDots} from "react-icons/fa6";
 import React, { useState} from "react";
+import { HiDotsVertical } from 'react-icons/hi';
+import { PiDotsSixVerticalBold } from 'react-icons/pi';
 import '../App.css';
 function DescriptionItem({
   title,
@@ -13,14 +15,17 @@ function DescriptionItem({
   time,
   completed,
   important,
+  setImportant,
   showTime,
   category,
   showcategory,
+  showTaskIcon,
+  showSubtaskIcon,
   showDate,
   layout = "dashboard"
 }) {
   
-  var [useImportant, setuseImportant] = useState(important)
+  var [useImportant, setuseImportant] = useState(setImportant)
   
   function toggleImportant(){
 setuseImportant(!useImportant)
@@ -63,17 +68,18 @@ return (
     
     
    {layout === "descriptionHeader" &&
-    (  <div className="dh-discription-item descriptionHeader">
+    ( <div className="descriptionHeader">
       <CheckBox  checked={completed} />
       <div>
-       <div>
         <h4>{title}</h4>
-        { showcategory && <span style={{backgroundColor:color}}>{category}</span>}
+       <div>
+         <span style={{backgroundColor:color}}>{category}</span>
         </div>
-        {showTime && <p>{time}</p>}
       </div>
 
-      {important && <span className="star-icon"><FaStar className="star" /></span>}
+      {important ? <span className="star-icon">
+        <FaStar /></span>: <span className="star-icon1"><FaRegStar /></span>}
+      
        </div>
       ) 
     }
@@ -82,17 +88,28 @@ return (
       
       {layout === "details" &&
       (
-    <div className="dt-discription-item">
+    <div className="dt-discription-item ">
+     {showSubtaskIcon && (
+      <div className="dt-description-toggle dt_icon">
+        <PiDotsSixVerticalBold/></div>)}
+      {showTaskIcon && (
+      <div className="dt-description-toggle dt_icon">
+        <FaArrowUpRightDots/></div>)}
+
       <CheckBox  checked={completed} />
        <NavLink className=" dt-description-link descriptionn-link" to={`/taskdetails/${id}/${subid}`} >
-       <div className=" dt-description-link descriptionn-link" >
-        <h1>{title}</h1>
+       <div  >
+        <h6>{title}</h6>
         {showDate && <p>{date}</p>}
         </div>
         </NavLink>
-        <div onClick={toggleImportant}>
+    {important &&(
+        <div className="dt-star-icon-cont" onClick={toggleImportant}>
       {useImportant ? <span className="dt-star-icon"><FaStar className="dt-star" /></span> :<span className="dt-star-icon2"><FaRegStar className="dt-star" /></span>}
-      </div>
+      </div>)}
+
+      <div className="dt-description-toggle">
+        <HiDotsVertical/></div>
        </div>
       ) 
     }
@@ -103,7 +120,7 @@ return (
   )
 }
 
-  
+  // className=" dt-description-link descriptionn-link"
 
 
 export default DescriptionItem;

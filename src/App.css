@@ -720,9 +720,7 @@ task items
 discription component
 ======================
 */
-.descriptionn-link {
-    text-decoration: none;
-}
+
 
 .dh-discription-item {
     display: flex;
@@ -787,49 +785,107 @@ discription component
     letter-spacing: -0.5px;
 }
 /* decription layout = header */
-
-.descriptionHeader > div > div {
+.descriptionHeader  {
     display: flex;
+    justify-content:space-between;
+    gap:15px;
+    padding:10px;
     width: 100%;
-    /* border: 2px solid red; */
 }
-.descriptionHeader > div > div h4 {
-    font-size: 18px;
-    padding-left: 5px;
+.descriptionHeader > div  {
+    display: flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:10px;
+    width: 100%;
+}
+.descriptionHeader > div  h4 {
+    font-size: 20px;
+    font-weight:700;
+    color:rgba(0,0,0,0.9);
+    text-transform:capitalize;
+}
+.descriptionHeader > div > div {
+display:flex;
+align-items:center;
 }
 .descriptionHeader > div span {
-    display: block;
-    font-size: 14px;
-    right: 10px;
-    color: rgb(0, 0, 0, 0.4);
+    font-size: 16px;
+    padding:2px 12px;
+    border-radius:3px;
+    color: white;
+    opacity:0.4;
+}
+.descriptionHeader .star-icon1 {
+    font-size: 25px;
+    opacity: 0.4;
+    cursor:pointer;
+    color:black;
+    font-size: 25px;  
 }
 .descriptionHeader .star-icon {
-    font-size: 20px;
+    font-size: 25px;  
+    cursor:pointer;
 }
+
+
+@media (min-width:776px){
+
+.descriptionHeader > div  h4 {
+    font-size: 25px;
+    font-weight:700;
+}
+.descriptionHeader > div span {
+    font-size: 18px;
+    padding:1px 15px;
+    border-radius:5px;
+}
+.descriptionHeader .star-icon {
+    font-size: 35px;  
+}
+.descriptionHeader .star-icon1 {
+    font-size: 35px;  
+}
+}
+
+
+
+
 /* dt-discription-item */
+.descriptionn-link {
+    text-decoration: none;
+}
 .dt-discription-item {
     display: flex;
-    gap: 10px;
-    /* border: 1px solid rgba(0,0,0,0.2); */
+    gap: 15px;
     align-items: center;
-    padding: 10px 0px;
+    padding: 10px ;
+    transition:all 0.3s linear;
+    box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.08);
+    border-radius:3px;
     justify-content: space-between;
 }
-.dt-discription-item div {
-    padding-top: 15px;
-    /* border: 1px solid red; */
+   .descriptionn-link div{
+    height:100%;
+    width:100%;
+    display:grid;
+    align-items:center;
 }
+
 .dt-description-link {
     width: 100%;
 }
-.dt-discription-item div h1 {
+.dt-discription-item div h6 {
     color: black;
+    text-transform: capitalize;
+    font-weight:400;
     font-size: 18px;
     letter-spacing: -0.5px;
     line-height: 150%;
 }
 .dt-discription-item div p {
-    color: rgba(0, 0, 0, 1);
+    color: rgba(70, 10, 120, 1);
+    border-radius:3px;
     opacity: 0.5;
     font-size: 15px;
     letter-spacing: -0.5px;
@@ -839,11 +895,82 @@ discription component
 .dt-star-icon {
     font-size: 25px;
     color: gold;
+    cursor:pointer;
 }
 .dt-star-icon2 {
     font-size: 25px;
     color: black;
     opacity: 0.4;
+        cursor:pointer;
+}
+.dt-description-toggle{
+    height:100%;
+    font-size:20px;
+    color:rgba(0,0,0,0.8);
+    cursor:pointer;
+}
+/* .dt_icon{
+    display:none;
+} */
+.dt-discription-item:hover{
+    background:rgba(0,0,0,0.2);
+}
+@media (min-width:776px){
+
+    .descriptionn-link div{
+    display:flex;
+    gap:15px;
+    align-items:center;
+    padding:5px 0px;
+}
+   .dt-discription-item {
+    box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.08);
+    gap: 20px;
+    align-items:center;
+    height:80px;
+    padding: 10px 20px;
+    border-radius:3px;
+}
+.dt_icon{
+       display:flex;
+       align-items:center;
+}
+
+.dt-discription-item div h6 {
+    font-weight:400;
+    color: black;
+    font-size: 18px;
+    text-transform: capitalize;
+}
+.dt-discription-item div p {
+    background:rgba(70, 10, 120, 0.45);
+    color: rgba(70, 10, 120, 1);
+    padding:2px 7px;
+    border-radius:3px;
+    text-transform: capitalize;
+}
+
+.dt-star-icon-cont{
+padding:0px;
+display:flex;
+    align-items:center;
+/* padding-bottom:15px; */
+
+}
+.dt-star-icon {
+    font-size: 25px;
+}
+.dt-star-icon2 {
+    font-size: 25px;
+}
+.dt-description-toggle{
+    font-size:25px;
+    display:flex;
+    align-items:center;
+
+;
+} 
+
 }
 /* 
 =================
@@ -859,27 +986,45 @@ checkbox component
     display: none;
 }
 .checkmark {
-    width: 20px;
-    height: 20px;
+    width: 25px;
+    height: 25px;
     background: white;
     border: 2px solid gray;
     border-radius: 4px;
     display: inline-block;
     position: relative;
 }
+
+
 /* Checked state */
 .custom-checkbox input:checked + .checkmark::after {
     content: "";
     position: absolute;
-    left: 5px;
+    left: 7px;
     top: 1px;
-    width: 5px;
-    height: 10px;
+    width: 8px;
+    height: 16px;
     border: solid #333;
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
 }
+@media (min-width:776px){
+    .checkmark {
+    width: 30px;
+    height: 30px; 
+}
+.custom-checkbox input:checked + .checkmark::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 1px;
+    width: 8px;
+    height: 19px;
 
+}
+
+
+}
 /* ==============
  navbar component 
  section
@@ -1250,6 +1395,7 @@ checkbox component
 
 .ldt-discription-wrapper {
     /* border: 2px solid red; */
+    gap:2px;
     width: 100%;
     padding: 10px 0px;
     display: flex;
@@ -1258,13 +1404,20 @@ checkbox component
 
 @media (min-width: 776px) {
     .ldt-cont {
+        /* background: rgba(70, 10, 120, 0.02); */
         /* border:1px solid red; */
         overflow-y: auto;
         flex: 1;
         padding: 20px 50px;
     }
+    .ldt-nav-cont {
+        width:40%;
+    }
     .ldt-header {
         display: none;
+    }
+    .ldt-discription-wrapper {
+        gap:5px;
     }
 }
 
@@ -1274,6 +1427,7 @@ checkbox component
  =================
  */
 /* statistics overview section */
+ 
 .overview-cont {
     width: 100%;
     display: flex;
@@ -1430,6 +1584,9 @@ checkbox component
 }
 
 @media (min-width: 776px) {
+    .sta-nav-cont{
+width:100%;
+ }
     .sta-header {
         display: block;
         height: auto;
@@ -1738,19 +1895,27 @@ Add task page
     padding: 18px 0;
     border-top: 1px solid #f0f0f0;
 }
+.dt-option-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
 
 .option-left,
-.option-right {
+.option-right,
+.dt-option-right,
+.dt-option-left {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-.option-left {
-    font-size: 17px;
+.option-left,.dt-option-left {
+    font-size: 16px;
 }
 
-.option-right {
+.option-right,.dt-option-right {
     color: #6b7280;
 }
 
@@ -1811,10 +1976,13 @@ Task Detail page
     border: none;
 }
 .td-list-section {
-    border-radius: 5px;
-    width: 100%;
+    /* border-radius: 5px; */
+    width: 95%;
+    margin:auto;
     margin-bottom: 10px;
+    border-radius:8px;
     padding: 10px 15px;
+    border-bottom:2px solid rgba(0,0,0,0.2);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 .td-list-desc-cont {
@@ -1823,19 +1991,19 @@ Task Detail page
     margin-bottom: 10px;
 }
 .td-list-desc-cont h3 {
-    font-size: 17px;
+    font-size: 18px;
+    font-weight:700;
     margin-bottom: 5px;
     line-height: 150%;
     letter-spacing: -0.5px;
     text-transform: capitalize;
-    color: rgb(0, 0, 0, 0.5);
+    color: black;
 }
 .td-list-desc-cont p {
     line-height: 150%;
     color: rgb(0, 0, 0, 0.7);
     font-size: 14px;
     font-weight: 500;
-    letter-spacing: -0.5px;
 }
 .td-subtask-cont {
     padding: 10px 15px;
@@ -1843,6 +2011,9 @@ Task Detail page
 .td-subtask-cont h1 {
     color: black;
     font-size: 18px;
+    font-weight:700;
+    display:flex;
+    justify-content:space-between;
     letter-spacing: -0.5px;
     padding-bottom: 10px;
 }
@@ -1853,39 +2024,29 @@ Task Detail page
     font-size: 18px;
     color: #7c3aed;
     border: none;
+    cursor:pointer;
+    outline:none;
+}
+.td-addsubtask-btn-lp{
+    display:none;
 }
 @media (min-width: 776px) {
     .td-task-container {
-        /* border:1px solid red; */
         margin-left: 50px;
         overflow-y: auto;
         flex: 1;
         padding: 20px;
     }
-    .td-list-section {
-        width: 48%;
-        float: right;
-        height: 50%;
-        /* border: 2px solid red; */
-        display: inline-block;
-        border-radius: 24px;
-        overflow-y: auto;
+    .td-addsubtask-btn-lp{
+        display:flex;
     }
-    .td-list-desc-cont {
-        width: 48%;
-        /* border: 2px solid red; */
-        display: inline-block;
-        border-radius: 24px;
-        overflow-y: auto;
-        vertical-align: top;
-        height: 50%;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    .td-list-desc-cont p {
+        font-size:15px;
     }
-    /* .td-subtask-wrapper{
-    display:grid;
-    gap:15px;
-    grid-template-columns:1fr 1fr;
-} */
+    .td-addsubtask-btn-mb{
+        display:none;
+    }
+    
 }
 
 /* 
@@ -1896,14 +2057,13 @@ Task Detail page
     z-index: 10;
     right: 5px;
     top: 36px;
-    width: 120px;
-    border-radius: 12px;
+    width: 150px;
+    border-radius: 5px;
     background: white;
     padding: 3px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.08);
     position: relative;
     position: absolute;
-    border: 1px solid rgba(0, 0, 0, 0.2);
 }
 .btn-OpenMenu span {
     z-index: -1;
@@ -1917,25 +2077,30 @@ Task Detail page
     border-radius: 3px;
     transform: rotate(45deg);
 }
-.edit-btn {
+.btn-OpenMenu .edit-btn {
+    color:black;
+        opacity:1;
     border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+}
+.btn-OpenMenu .delete-btn {
+    color:#fd0707;
+        opacity:1;
 }
 .edit-btn,
 .delete-btn {
     display: flex;
-    justify-content: space-around;
+    font-weight:700;
+    gap:10px;
+    opacity:1;
     align-items: center;
     transition: all 0.3s linear;
 }
 
+
 .edit-btn:hover,
 .delete-btn:hover {
-    background: rgba(255, 15, 10, 0.25);
-    background: rgba(70, 10, 120, 0.25);
-
-    padding: 0px;
-    border-radius: 5px;
-}
+    background:rgba(0,0,0,0.2);
+    }
 
 /* delete modal section  */
 .delete-modal {
@@ -1951,14 +2116,14 @@ Task Detail page
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
     justify-content: center;
-    z-index: 999;
+    z-index: 6;
 }
 .delete-card {
-    width: 300px;
-    height: 350px;
+    width: 350px;
+    height: 400px;
     padding: 15px;
     background: white;
-    border-radius: 24px;
+    border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 .del-article {
@@ -1977,7 +2142,7 @@ Task Detail page
 }
 .del-article p {
     font-size: 15px;
-    line-height: 120%;
+    line-height: 150%;
 }
 .del-article-icon {
     color: #ef4444;
@@ -1998,13 +2163,15 @@ Task Detail page
     gap: 25px;
 }
 .del-btn-cont button {
-    width: 110px;
+    width: 100%;
     height: 45px;
     border-radius: 8px;
     font-size: 16px;
     background: transparent;
     color: black;
     border: 1px solid rgba(0, 0, 0, 0.4);
+    cursor:pointer;
+    transition:all 0.3s linear;
 }
 #del-btn {
     color: white;
@@ -2014,6 +2181,33 @@ Task Detail page
     justify-content: center;
     gap: 10px;
     border: none;
+}
+.del-btn-cont button:hover ,#del-btn:hover{
+    transform:scale(1.02);
+    background:#fd0707;
+}
+
+@media(max-width:775px){
+.delete-modal {
+align-items:flex-end;
+}
+.delete-card{
+width:100%;
+height:45%;
+border-radius:0px;
+border-top-left-radius:12px;
+border-top-right-radius:12px;
+}
+.del-btn-cont button{
+    width:100%;
+}
+.del-btn-cont{
+    border:none;
+    flex-direction:column;
+    height:auto;
+    gap:10px;
+    padding:0px 25px;
+}
 }
 
 /* aleet messages  */

@@ -25,9 +25,11 @@ import {
   FiEdit,
   FiCheckSquare,
 } from "react-icons/fi";
-function OptionRow({ icon,right, title, value, dot }) {
+function OptionRow({ icon,right, title, value, dot ,layout}) {
   return (
-    <div className="option-row">
+    <>
+    { layout === 'add' &&
+    (<div className="option-row">
       <div className="option-left">
         {icon}
         <span>{title}</span>
@@ -38,7 +40,23 @@ function OptionRow({ icon,right, title, value, dot }) {
         <span>{value}</span>
         {right &&(<FiChevronRight />)}
       </div>
-    </div>
+    </div>)}
+    {
+      layout === 'detail' &&
+    (<div className="dt-option-row">
+      <div className="dt-option-left">
+        {icon}
+        <span>{title}</span>
+      </div>
+
+      <div className="dt-option-right">
+        {dot && <span className="dot"></span>}
+        <span>{value}</span>
+        {right &&(<FiChevronRight />)}
+      </div>
+    </div>)
+    }
+    </>
   );
 }
 export default OptionRow

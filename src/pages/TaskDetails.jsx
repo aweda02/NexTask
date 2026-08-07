@@ -10,8 +10,10 @@ import {
     FiChevronRight
 } from "react-icons/fi";
 import { HiDotsHorizontal } from "react-icons/hi";
+// import { HiDotsVertical } from 'react-icons/hi';
 import { useParams } from "react-router-dom";
-import { getData } from "../data/storage";
+// import { getData } from "../data/storage";
+import {useTaskContext} from '../context/TaskContext.jsx'
 import { NavLink } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { FaArrowLeftLong } from "react-icons/fa6";
@@ -21,7 +23,8 @@ import "../App.css";
 import OptionRow from "../components/OptionRow";
 
 function TaskDetails() {
-    const Data = getData();
+    // const Data = getData();
+    const {Data} = useTaskContext();
     const { id, subId } = useParams();
     const listItem = Data.find(item => item.id === Number(id));
     const { title, count, color, icon, tasks } = listItem;
@@ -37,6 +40,11 @@ function TaskDetails() {
         priority,
         subTasks
     } = currentTask;
+    
+    const countSubtask = subTasks.length;
+    const Completedsubtask = subTasks.filter((item)=> item.completed === true);
+    const countCompletedsubtask = Completedsubtask.length
+   var  showSubtaskCount = `${countCompletedsubtask}/${countSubtask} completed`
 
     return (<div className='gn_wrapper'>
         <Sidebar/> 
@@ -47,7 +55,7 @@ function TaskDetails() {
                     <FaArrowLeftLong size={25} />
                 </NavLink>
 
-                <HiDotsHorizontal size={25} />
+                <HiDotsHorizontal size={25} style={{cursor:'pointer'}} />
             </div>
             {/* import Description components*/}
             <div className="td-description-cont">
@@ -58,7 +66,6 @@ function TaskDetails() {
                     completed={completed}
                     important={important}
                     category={title}
-                    showcategory={true}
                     layout="descriptionHeader"
                 />
             </div>
@@ -70,17 +77,19 @@ function TaskDetails() {
 
             {/* List */}
             <div className="td-list-section ">
-                <OptionRow
+                {/* <OptionRow
                     icon={<FiBriefcase />}
                     title=""
+                    layout='detail'
                     value={title}
                     color={color}
-                />
+                /> */}
 
                 <OptionRow
                     icon={<FiCalendar />}
                     title="Due date"
                     value="Today"
+                    layout='detail'
                 />
 
                 <OptionRow
@@ -88,30 +97,46 @@ function TaskDetails() {
                     title="Priority"
                     value={priority}
                     color={color}
+                    layout='detail'
                     dot
                 />
 
-                <OptionRow icon={<FiBell />} title="Reminder" value="None" />
+                <OptionRow icon={<FiBell />} title="Reminder"
+                 value="10:00AM"
+                layout='detail'
+                 />
 
                 <OptionRow
                     icon={<FiRefreshCw />}
-                    title="Repeat"
-                    value="Never"
+                    title="Created"
+                    value='May 26,2027 at 10:30Am'
+                    layout='detail'
                 />
 
-                <OptionRow icon={<FiTag />} title="Add subtasks" value="" />
+                <OptionRow icon={<FiTag />}
+                 title="subtasks"
+                 layout='detail'
+                 right={true}
+                  value={showSubtaskCount} />
             </div>
 
             {/*Task details  subtask */}
             <div className="td-subtask-cont">
-                <h1>Substask</h1>
+                <h1>Substask
+                     <Link
+                    className="myl-header-link "
+                    to={`/addtask/subtask/${id}/${subId}`}
+                >
+                    <button className="td-addsubtask-btn td-addsubtask-btn-lp">+ Add subtask</button>
+                </Link></h1>
                 <div className="td-subtask-wrapper">
                 {subTasks?.map(item => (
                     <DescriptionItem
                         key={item.subTaskId}
                         title={item.subTaskDesc}
                         completed={item.completed}
-                        layout="description"
+                        layout="details"
+                        showSubtaskIcon={true}
                     />
                 ))}
                 </div>
@@ -119,7 +144,7 @@ function TaskDetails() {
                     className="myl-header-link"
                     to={`/addtask/subtask/${id}/${subId}`}
                 >
-                    <button className="td-addsubtask-btn">+ Add subtask</button>
+                    <button className="td-addsubtask-btn td-addsubtask-btn-mb">+ Add subtask</button>
                 </Link>
             </div>
         </div>

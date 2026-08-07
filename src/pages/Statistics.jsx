@@ -18,11 +18,14 @@ const data = [
 import { Link } from "react-router-dom";
 import { HiDotsHorizontal } from "react-icons/hi";
 import { FaArrowLeftLong } from "react-icons/fa6";
-import { getData } from "../data/storage";
+// import { getData } from "../data/storage";
+import {useTaskContext} from '../context/TaskContext.jsx'
+
 
 
 function Statistics() {
-  const Data = getData();
+  // const Data = getData();
+  const {Data} = useTaskContext();
 const { id } = useParams();
   const listItem = Data.find((item) => item.id === Number(id));
 if (!listItem) {
@@ -53,7 +56,7 @@ var countCompletedTasks = CompletedTasks.length;
        </header>
 
                      {/*ldt nav-bar*/}
-              <div className="ldt-nav-cont ">
+              <div className="ldt-nav-cont sta-nav-cont">
                 <Link style={{
                   borderBottomLeftRadius: "3px",
                   borderBottomRightRadius: "0px"

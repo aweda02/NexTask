@@ -8,11 +8,11 @@ function CheckBox({ checked }) {
     setIsChecked(!isChecked);
   }
   return (
-  <label class="custom-checkbox">
+  <label className="custom-checkbox">
   <input type="checkbox"
   checked={isChecked}
       onChange={checkChange}/>
-  <span class="checkmark"></span>
+  <span className="checkmark"></span>
   </label>
   )
 }

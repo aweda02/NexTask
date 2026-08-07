@@ -63,7 +63,7 @@ import "../App.css";
            {/* sidebar link section*/}
            <ul className='sidebar-link-cont'>
             {links.map(({id,name,icon,action})=>{
-           return <Link style={{textDecoration:'none'}} to={action}><li onClick={()=> setactiveLink(id)} key={id} className={activeLink == id ? 'active-sb-link':''}> {icon} {name}</li></Link>
+           return <Link key={id} style={{textDecoration:'none'}} to={action}><li onClick={()=> setactiveLink(id)} key={id} className={activeLink == id ? 'active-sb-link':''}> {icon} {name}</li></Link>
             })}
             {/* <li className=' active-sb-link'> <GrHomeRounded size={18}/> Dashboard</li>
             <li> <FaRegClock size={18}/> Upcoming</li>
