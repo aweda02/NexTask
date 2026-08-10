@@ -548,6 +548,7 @@ task items
     flex-direction: column;
     justify-content: flex-start;
     position: relative;
+    word-wrap: wrap;
 }
 .title-marker {
     left: 10px;
@@ -566,6 +567,7 @@ task items
 
 .card h3 {
     color: rgba(70, 10, 120, 0.85);
+    text-wrap: wrap;
 }
 
 .card p {
@@ -721,7 +723,6 @@ discription component
 ======================
 */
 
-
 .dh-discription-item {
     display: flex;
     /* border: 1px solid rgba(0,0,0,0.2); */
@@ -785,71 +786,66 @@ discription component
     letter-spacing: -0.5px;
 }
 /* decription layout = header */
-.descriptionHeader  {
+.descriptionHeader {
     display: flex;
-    justify-content:space-between;
-    gap:15px;
-    padding:10px;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px;
     width: 100%;
 }
-.descriptionHeader > div  {
+.descriptionHeader > div {
     display: flex;
-    flex-direction:column;
-    justify-content:center;
-    gap:10px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
     width: 100%;
 }
-.descriptionHeader > div  h4 {
+.descriptionHeader > div h4 {
     font-size: 20px;
-    font-weight:700;
-    color:rgba(0,0,0,0.9);
-    text-transform:capitalize;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.9);
+    text-transform: capitalize;
 }
 .descriptionHeader > div > div {
-display:flex;
-align-items:center;
+    display: flex;
+    align-items: center;
 }
 .descriptionHeader > div span {
     font-size: 16px;
-    padding:2px 12px;
-    border-radius:3px;
+    padding: 2px 12px;
+    border-radius: 3px;
     color: white;
-    opacity:0.4;
+    opacity: 0.4;
 }
 .descriptionHeader .star-icon1 {
     font-size: 25px;
     opacity: 0.4;
-    cursor:pointer;
-    color:black;
-    font-size: 25px;  
-}
-.descriptionHeader .star-icon {
-    font-size: 25px;  
-    cursor:pointer;
-}
-
-
-@media (min-width:776px){
-
-.descriptionHeader > div  h4 {
+    cursor: pointer;
+    color: black;
     font-size: 25px;
-    font-weight:700;
-}
-.descriptionHeader > div span {
-    font-size: 18px;
-    padding:1px 15px;
-    border-radius:5px;
 }
 .descriptionHeader .star-icon {
-    font-size: 35px;  
-}
-.descriptionHeader .star-icon1 {
-    font-size: 35px;  
-}
+    font-size: 25px;
+    cursor: pointer;
 }
 
-
-
+@media (min-width: 776px) {
+    .descriptionHeader > div h4 {
+        font-size: 25px;
+        font-weight: 700;
+    }
+    .descriptionHeader > div span {
+        font-size: 18px;
+        padding: 1px 15px;
+        border-radius: 5px;
+    }
+    .descriptionHeader .star-icon {
+        font-size: 35px;
+    }
+    .descriptionHeader .star-icon1 {
+        font-size: 35px;
+    }
+}
 
 /* dt-discription-item */
 .descriptionn-link {
@@ -859,17 +855,17 @@ align-items:center;
     display: flex;
     gap: 15px;
     align-items: center;
-    padding: 10px ;
-    transition:all 0.3s linear;
+    padding: 10px;
+    transition: all 0.3s linear;
     box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.08);
-    border-radius:3px;
+    border-radius: 3px;
     justify-content: space-between;
 }
-   .descriptionn-link div{
-    height:100%;
-    width:100%;
-    display:grid;
-    align-items:center;
+.descriptionn-link div {
+    height: 100%;
+    width: 100%;
+    display: grid;
+    align-items: center;
 }
 
 .dt-description-link {
@@ -878,16 +874,17 @@ align-items:center;
 .dt-discription-item div h6 {
     color: black;
     text-transform: capitalize;
-    font-weight:400;
-    font-size: 18px;
+    font-weight: 400;
+    font-size: 15px;
     letter-spacing: -0.5px;
     line-height: 150%;
+    text-wrap: wrap;
 }
 .dt-discription-item div p {
     color: rgba(70, 10, 120, 1);
-    border-radius:3px;
+    border-radius: 3px;
     opacity: 0.5;
-    font-size: 15px;
+    font-size: 13px;
     letter-spacing: -0.5px;
     line-height: 140%;
     text-transform: capitalize;
@@ -895,82 +892,79 @@ align-items:center;
 .dt-star-icon {
     font-size: 25px;
     color: gold;
-    cursor:pointer;
+    cursor: pointer;
 }
 .dt-star-icon2 {
     font-size: 25px;
     color: black;
     opacity: 0.4;
-        cursor:pointer;
+    cursor: pointer;
 }
-.dt-description-toggle{
-    height:100%;
-    font-size:20px;
-    color:rgba(0,0,0,0.8);
-    cursor:pointer;
+.dt-description-toggle {
+    height: 100%;
+    font-size: 20px;
+    color: rgba(0, 0, 0, 0.8);
+    cursor: pointer;
+    position: relative;
 }
 /* .dt_icon{
     display:none;
 } */
-.dt-discription-item:hover{
-    background:rgba(0,0,0,0.2);
+.dt-discription-item:hover {
+    background: rgba(0, 0, 0, 0.2);
 }
-@media (min-width:776px){
+@media (min-width: 776px) {
+    .descriptionn-link div {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        padding: 5px 0px;
+    }
+    .dt-discription-item {
+        box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.08);
+        gap: 20px;
+        align-items: center;
+        height: 80px;
+        padding: 10px 20px;
+        border-radius: 3px;
+    }
+    .dt_icon {
+        display: flex;
+        align-items: center;
+    }
 
-    .descriptionn-link div{
-    display:flex;
-    gap:15px;
-    align-items:center;
-    padding:5px 0px;
-}
-   .dt-discription-item {
-    box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.08);
-    gap: 20px;
-    align-items:center;
-    height:80px;
-    padding: 10px 20px;
-    border-radius:3px;
-}
-.dt_icon{
-       display:flex;
-       align-items:center;
-}
+    .dt-discription-item div h6 {
+        font-weight: 400;
+        color: black;
+        font-size: 18px;
+        text-transform: capitalize;
+    }
+    .dt-discription-item div p {
+        background: rgba(70, 10, 120, 0.45);
+        color: rgba(70, 10, 120, 1);
+        padding: 2px 7px;
+        font-size: 15px;
+        border-radius: 3px;
+        text-transform: capitalize;
+    }
 
-.dt-discription-item div h6 {
-    font-weight:400;
-    color: black;
-    font-size: 18px;
-    text-transform: capitalize;
-}
-.dt-discription-item div p {
-    background:rgba(70, 10, 120, 0.45);
-    color: rgba(70, 10, 120, 1);
-    padding:2px 7px;
-    border-radius:3px;
-    text-transform: capitalize;
-}
-
-.dt-star-icon-cont{
-padding:0px;
-display:flex;
-    align-items:center;
-/* padding-bottom:15px; */
-
-}
-.dt-star-icon {
-    font-size: 25px;
-}
-.dt-star-icon2 {
-    font-size: 25px;
-}
-.dt-description-toggle{
-    font-size:25px;
-    display:flex;
-    align-items:center;
-
-;
-} 
-
+    .dt-star-icon-cont {
+        padding: 0px;
+        display: flex;
+        align-items: center;
+        /* padding-bottom:15px; */
+    }
+    .dt-star-icon {
+        font-size: 25px;
+    }
+    .dt-star-icon2 {
+        font-size: 25px;
+    }
+    .dt-description-toggle {
+        font-size: 25px;
+        display: flex;
+        align-items: center;
+    }
 }
 /* 
 =================
@@ -995,7 +989,6 @@ checkbox component
     position: relative;
 }
 
-
 /* Checked state */
 .custom-checkbox input:checked + .checkmark::after {
     content: "";
@@ -1008,22 +1001,19 @@ checkbox component
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
 }
-@media (min-width:776px){
+@media (min-width: 776px) {
     .checkmark {
-    width: 30px;
-    height: 30px; 
-}
-.custom-checkbox input:checked + .checkmark::after {
-    content: "";
-    position: absolute;
-    left: 10px;
-    top: 1px;
-    width: 8px;
-    height: 19px;
-
-}
-
-
+        width: 30px;
+        height: 30px;
+    }
+    .custom-checkbox input:checked + .checkmark::after {
+        content: "";
+        position: absolute;
+        left: 10px;
+        top: 1px;
+        width: 8px;
+        height: 19px;
+    }
 }
 /* ==============
  navbar component 
@@ -1395,7 +1385,7 @@ checkbox component
 
 .ldt-discription-wrapper {
     /* border: 2px solid red; */
-    gap:2px;
+    gap: 2px;
     width: 100%;
     padding: 10px 0px;
     display: flex;
@@ -1411,13 +1401,13 @@ checkbox component
         padding: 20px 50px;
     }
     .ldt-nav-cont {
-        width:40%;
+        width: 40%;
     }
     .ldt-header {
         display: none;
     }
     .ldt-discription-wrapper {
-        gap:5px;
+        gap: 5px;
     }
 }
 
@@ -1427,7 +1417,7 @@ checkbox component
  =================
  */
 /* statistics overview section */
- 
+
 .overview-cont {
     width: 100%;
     display: flex;
@@ -1584,9 +1574,9 @@ checkbox component
 }
 
 @media (min-width: 776px) {
-    .sta-nav-cont{
-width:100%;
- }
+    .sta-nav-cont {
+        width: 100%;
+    }
     .sta-header {
         display: block;
         height: auto;
@@ -1895,7 +1885,7 @@ Add task page
     padding: 18px 0;
     border-top: 1px solid #f0f0f0;
 }
-.dt-option-row{
+.dt-option-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1911,11 +1901,13 @@ Add task page
     gap: 12px;
 }
 
-.option-left,.dt-option-left {
+.option-left,
+.dt-option-left {
     font-size: 16px;
 }
 
-.option-right,.dt-option-right {
+.option-right,
+.dt-option-right {
     color: #6b7280;
 }
 
@@ -1978,11 +1970,11 @@ Task Detail page
 .td-list-section {
     /* border-radius: 5px; */
     width: 95%;
-    margin:auto;
+    margin: auto;
     margin-bottom: 10px;
-    border-radius:8px;
+    border-radius: 8px;
     padding: 10px 15px;
-    border-bottom:2px solid rgba(0,0,0,0.2);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.2);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 .td-list-desc-cont {
@@ -1992,7 +1984,7 @@ Task Detail page
 }
 .td-list-desc-cont h3 {
     font-size: 18px;
-    font-weight:700;
+    font-weight: 700;
     margin-bottom: 5px;
     line-height: 150%;
     letter-spacing: -0.5px;
@@ -2011,9 +2003,9 @@ Task Detail page
 .td-subtask-cont h1 {
     color: black;
     font-size: 18px;
-    font-weight:700;
-    display:flex;
-    justify-content:space-between;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
     letter-spacing: -0.5px;
     padding-bottom: 10px;
 }
@@ -2024,11 +2016,11 @@ Task Detail page
     font-size: 18px;
     color: #7c3aed;
     border: none;
-    cursor:pointer;
-    outline:none;
+    cursor: pointer;
+    outline: none;
 }
-.td-addsubtask-btn-lp{
-    display:none;
+.td-addsubtask-btn-lp {
+    display: none;
 }
 @media (min-width: 776px) {
     .td-task-container {
@@ -2037,16 +2029,15 @@ Task Detail page
         flex: 1;
         padding: 20px;
     }
-    .td-addsubtask-btn-lp{
-        display:flex;
+    .td-addsubtask-btn-lp {
+        display: flex;
     }
     .td-list-desc-cont p {
-        font-size:15px;
+        font-size: 15px;
     }
-    .td-addsubtask-btn-mb{
-        display:none;
+    .td-addsubtask-btn-mb {
+        display: none;
     }
-    
 }
 
 /* 
@@ -2078,29 +2069,28 @@ Task Detail page
     transform: rotate(45deg);
 }
 .btn-OpenMenu .edit-btn {
-    color:black;
-        opacity:1;
+    color: black;
+    opacity: 1;
     border-bottom: 1px solid rgba(0, 0, 0, 0.3);
 }
 .btn-OpenMenu .delete-btn {
-    color:#fd0707;
-        opacity:1;
+    color: #fd0707;
+    opacity: 1;
 }
 .edit-btn,
 .delete-btn {
     display: flex;
-    font-weight:700;
-    gap:10px;
-    opacity:1;
+    font-weight: 700;
+    gap: 10px;
+    opacity: 1;
     align-items: center;
     transition: all 0.3s linear;
 }
 
-
 .edit-btn:hover,
 .delete-btn:hover {
-    background:rgba(0,0,0,0.2);
-    }
+    background: rgba(0, 0, 0, 0.2);
+}
 
 /* delete modal section  */
 .delete-modal {
@@ -2170,8 +2160,8 @@ Task Detail page
     background: transparent;
     color: black;
     border: 1px solid rgba(0, 0, 0, 0.4);
-    cursor:pointer;
-    transition:all 0.3s linear;
+    cursor: pointer;
+    transition: all 0.3s linear;
 }
 #del-btn {
     color: white;
@@ -2182,32 +2172,33 @@ Task Detail page
     gap: 10px;
     border: none;
 }
-.del-btn-cont button:hover ,#del-btn:hover{
-    transform:scale(1.02);
-    background:#fd0707;
+.del-btn-cont button:hover,
+#del-btn:hover {
+    transform: scale(1.02);
+    background: #fd0707;
 }
 
-@media(max-width:775px){
-.delete-modal {
-align-items:flex-end;
-}
-.delete-card{
-width:100%;
-height:45%;
-border-radius:0px;
-border-top-left-radius:12px;
-border-top-right-radius:12px;
-}
-.del-btn-cont button{
-    width:100%;
-}
-.del-btn-cont{
-    border:none;
-    flex-direction:column;
-    height:auto;
-    gap:10px;
-    padding:0px 25px;
-}
+@media (max-width: 775px) {
+    .delete-modal {
+        align-items: flex-end;
+    }
+    .delete-card {
+        width: 100%;
+        height: 45%;
+        border-radius: 0px;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+    }
+    .del-btn-cont button {
+        width: 100%;
+    }
+    .del-btn-cont {
+        border: none;
+        flex-direction: column;
+        height: auto;
+        gap: 10px;
+        padding: 0px 25px;
+    }
 }
 
 /* aleet messages  */
