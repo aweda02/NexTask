@@ -206,7 +206,7 @@ function Header() {
             </div>
 
             <div style={styles.headerArticle}>
-              <h2 style={styles.articleH1}>nex Task</h2>
+              <h2 style={styles.articleH1}>Nex Task</h2>
               {/* <p style={styles.articleP}>{time}</p> */}
               <Clock clockstyle={styles.articleP} />
             </div>
