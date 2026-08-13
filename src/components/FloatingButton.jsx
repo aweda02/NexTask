@@ -25,7 +25,7 @@ export function Alert({ message, onClose }) {
     );
 }
 
-export function OpenMenu({ id, taskid, closeMenu }) {
+export function OpenMenu({ id, taskid, subId, closeMenu }) {
     const {
         setopenDeletemodal,
         setMenu,
@@ -43,7 +43,19 @@ export function OpenMenu({ id, taskid, closeMenu }) {
                 onClick={e => {
                     e.preventDefault();
                     e.stopPropagation();
-                    navigate(`/edittask/list/${id}`);
+                       if (taskid === undefined) {
+                                    // Edit List
+                                   navigate(`/edittask/list/${id}`);
+                                   
+                                } else if (subId === undefined) {
+                                    // Edit Task
+             navigate(`/edittask/task/${Number(id)}/${taskid}`);
+             
+                                } else {
+                                 // Edit subtask
+                                 navigate(`/edittask/subtask/${Number(id)}/${taskid}/${subId}`);
+                                 
+                                }
                 }}
                 className="edit-btn"
                 style={{
@@ -65,9 +77,9 @@ export function OpenMenu({ id, taskid, closeMenu }) {
                     e.preventDefault();
                     e.stopPropagation();
                     setMenu(!menu);
-                    setDeleteTarget({ id: id, taskid: taskid });
+                    setDeleteTarget({ id: id, taskid: taskid, subId: subId });
                     setopenDeletemodal(!openDeletmodal);
-                    closeMenu()
+                    closeMenu();
                 }}
                 className="delete-btn"
                 style={{
@@ -89,23 +101,23 @@ export function OpenMenu({ id, taskid, closeMenu }) {
 }
 
 export function DeleteModal() {
-    // const [Data, setData] = useState(getData());
     const { Data, setData } = useTaskContext();
     const {
         setopenDeletemodal,
         openDeletmodal,
         setMenu,
         setShowAlert,
-        deleteTarget
+        deleteTarget,
+        setAlertmessage
     } = useFloatingButtonContext();
-    const { id, taskid } = deleteTarget;
+    const { id, taskid, subId } = deleteTarget;
 
     function deleteList(id) {
         const updatedData = Data.filter(item => item.id !== id);
-        // saveData(updatedData);
-        // setData(getData());
         setData(updatedData);
+        setAlertmessage("List deleted sucessfully!")
     }
+
     function deleteTask(id, taskid) {
         const updatedData = Data.map(item => {
             if (item.id !== Number(id)) {
@@ -116,11 +128,31 @@ export function DeleteModal() {
                 tasks: item.tasks.filter(task => task.taskId !== taskid)
             };
         });
-        // alert(typeof id + "taskid" + typeof taskid);
-        // alert(`show ${JSON.stringify(updatedData, null)}`);
         setData(updatedData);
+        setAlertmessage("Task deleted sucessfully!")
     }
 
+    function deleteSubTask(id, taskid, subId) {
+        const updatedData = Data.map(item => {
+            if (item.id !== Number(id)) return item;
+
+            return {
+                ...item,
+                tasks: item.tasks.map(task => {
+                    if (task.taskId !== taskid) return task;
+
+                    return {
+                        ...task,
+                        subTasks: task.subTasks.filter(
+                            subtask => subtask.subTaskId !== subId
+                        )
+                    };
+                })
+            };
+        });
+       setAlertmessage("Subtask deleted sucessfully!")
+        setData(updatedData);
+    }
     return (
         <>
             <section className="delete-modal">
@@ -150,12 +182,18 @@ export function DeleteModal() {
                                 setShowAlert(true);
                                 setopenDeletemodal(!openDeletmodal);
 
-                                if (taskid === null || taskid === undefined) {
-                                    // delete List
+                                if (taskid === undefined) {
+                                    // Delete List
                                     deleteList(id);
-                                } else {
-                                    // delete Task
+                                    // alert('i am List');
+                                } else if (subId === undefined) {
+                                    // Delete Task
+                                    // alert('i am task');
                                     deleteTask(id, taskid);
+                                } else {
+                                    // Delete SubTask
+                                    // alert('i am subtask');
+                                    deleteSubTask(id, taskid, subId);
                                 }
                             }}
                         >

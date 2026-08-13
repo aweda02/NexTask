@@ -12,6 +12,7 @@ function DescriptionItem({
     color,
     id,
     taskid,
+    subId,
     date,
     time,
     completed,
@@ -152,6 +153,7 @@ function DescriptionItem({
                             <OpenMenu
                                 id={id}
                                 taskid={taskid}
+                             subId={subId}
                                 closeMenu={closeMenu}
                             />
                         )}

@@ -1,3 +1,4 @@
+import React, { useState } from "react";
 import {
     FiX,
     FiCheck,
@@ -23,7 +24,9 @@ import "../App.css";
 import OptionRow from "../components/OptionRow";
 
 function TaskDetails() {
-    // const Data = getData();
+const [openMenuId, setOpenMenuId] = useState(null);
+
+
     const {Data} = useTaskContext();
     const { id, subId } = useParams();
     const listItem = Data.find(item => item.id === Number(id));
@@ -77,14 +80,6 @@ function TaskDetails() {
 
             {/* List */}
             <div className="td-list-section ">
-                {/* <OptionRow
-                    icon={<FiBriefcase />}
-                    title=""
-                    layout='detail'
-                    value={title}
-                    color={color}
-                /> */}
-
                 <OptionRow
                     icon={<FiCalendar />}
                     title="Due date"
@@ -133,8 +128,18 @@ function TaskDetails() {
                 {subTasks?.map(item => (
                     <DescriptionItem
                         key={item.subTaskId}
+                        id={Number(id)}
+                        taskid={taskId}
+                        subId={item.subTaskId}
                         title={item.subTaskDesc}
                         completed={item.completed}
+                        isMenuOpen={openMenuId === item.subTaskId}
+                                onMenuToggle={() => {
+                                    setOpenMenuId(prev =>
+                                        prev === item.subTaskId ? null : item.subTaskId
+                                    );
+                                }}
+                                closeMenu={() => setOpenMenuId(null)}
                         layout="details"
                         showSubtaskIcon={true}
                     />

@@ -3,7 +3,7 @@ import { Alert, DeleteModal } from "../components/FloatingButton";
 import { useFloatingButtonContext } from "../context/FloatingButtonContext.jsx";
 
 function Applayout({ children }) {
-    const { showAlert, setShowAlert, openDeletmodal } =
+    const { showAlert, setShowAlert, openDeletmodal, alertmessage } =
         useFloatingButtonContext();
 
     return (
@@ -16,7 +16,7 @@ function Applayout({ children }) {
             {/* Global success alert */}
             {showAlert && (
                 <Alert
-                    message="Task deleted successfully!"
+                    message={alertmessage}
                     onClose={() => setShowAlert(false)}
                 />
             )}

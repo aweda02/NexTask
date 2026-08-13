@@ -6,18 +6,14 @@ function FloatingButtonProvider({ children }) {
     const [openDeletmodal, setopenDeletemodal] = useState(false);
     const [showAlert, setShowAlert] = useState(false);
     const [menu, setMenu] = useState(false);
+    const [alertmessage, setAlertmessage] = useState(null);
     // const [deleteId, setdeleteId] = useState(null);
     const [deleteTarget, setDeleteTarget] = useState({
         id: null,
-        taskid: null
+        taskid: null,
+        subId: null
     });
 
-    // function openSideBar(){
-    //  setisOpen(true)
-    // }
-    // function closeSideBar(){
-    //  setisOpen(false)
-    // }
 
     return (
         <FloatingButtonContext.Provider
@@ -26,9 +22,11 @@ function FloatingButtonProvider({ children }) {
                 showAlert,
                 menu,
                 deleteTarget,
+                alertmessage,
                 setopenDeletemodal,
                 setShowAlert,
                 setMenu,
+                setAlertmessage,
                 setDeleteTarget
             }}
         >
