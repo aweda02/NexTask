@@ -50,7 +50,7 @@ function App() {
                                         element={<AddTask />}
                                     />
                                     <Route
-                                        path="/edittask/:type/:id?/:taskId?"
+                                        path="/edittask/:type/:id?/:taskId?/:subId?"
                                         element={<EditTask />}
                                     />
                                     <Route
