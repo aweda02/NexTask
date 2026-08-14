@@ -115,8 +115,7 @@ function ListDetails() {
                                 title={task.taskName}
                                 date={task.taskDate}
                                 completed={task.completed}
-                                important={true}
-                                setImportant={task.important}
+                                important={task.important}
                                 showTaskIcon={true}
                                 showDate={true}
                                 isMenuOpen={openMenuId === task.taskId}

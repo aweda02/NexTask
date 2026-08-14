@@ -85,6 +85,7 @@ export default function Dashboard() {
               title='Review '
               time='1hour ago'
               category='work'
+              important={true}
               showcategory={true}
               completed={true}
               showTime={true}
@@ -93,6 +94,7 @@ export default function Dashboard() {
               title='Review work'
               time='10:00Am'
               category='work'
+              important={true}
               showcategory={true}
               completed={true}
               showTime={true}
@@ -112,7 +114,7 @@ export default function Dashboard() {
               title='Review Project Require details'
               time='10:00AM'
               completed={false}
-              // important={true}
+              important={true}
               showTime={true}
               // category="work"
               showcategory={true}
@@ -120,6 +122,7 @@ export default function Dashboard() {
             <DescriptionItem
               title='Review '
               time='1hour ago'
+              important={true}
               // category="work"
               showcategory={true}
               completed={true}
@@ -128,6 +131,7 @@ export default function Dashboard() {
             <DescriptionItem
               title='Review work'
               time='10:00Am'
+              important={true}
               // category="work"
               showcategory={true}
               completed={true}
