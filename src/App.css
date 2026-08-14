@@ -987,6 +987,7 @@ checkbox component
     border-radius: 4px;
     display: inline-block;
     position: relative;
+    transition: transform 0.15s ease;
 }
 
 /* Checked state */
@@ -1001,6 +1002,9 @@ checkbox component
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
 }
+
+
+
 @media (min-width: 776px) {
     .checkmark {
         width: 30px;
