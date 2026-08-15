@@ -114,6 +114,7 @@ function ListDetails() {
                                 taskid={task.taskId}
                                 title={task.taskName}
                                 date={task.taskDate}
+                                color={color}
                                 completed={task.completed}
                                 important={task.important}
                                 showTaskIcon={true}
