@@ -5,31 +5,16 @@ import "../App.css";
 function CheckBox({ checked, id, taskId, subId }) {
  const { Data, setData } = useTaskContext();
  const listitem = id ? Data.find(item => item.id === Number(id)) : null;
-
  const taskitem = listitem?.tasks.find(item => item.taskId === Number(taskId));
 
- // function handleTaskComplete() {
- //  if (!listitem || !taskitem) return;
+ let completedCount = taskitem?.subTasks.filter(sub => sub.completed).length;
+ let uncompletedCount = taskitem?.subTasks.filter(sub => !sub.completed).length;
+ let allsubCount = taskitem?.subTasks.length;
 
- //  const updatedData = Data.map(list => {
- //   if (list.id !== listitem.id) return list;
+ const getPercent = Math.floor((completedCount / allsubCount) * 100);
 
- //    const updatedData = list.tasks.map(task =>
- //     task.taskId === taskitem.taskId
- //      ? { ...task,
- //      completed: !task.completed
- //      } // Toggle completion status
- //      : task
- //    )
-
- //   return {
- //    ...list,
- //    tasks: updatedData
- //   };
-
- //  });
- //  setData(updatedData);
- // }
+ const isIndeterminate =
+  subId === undefined && completedCount > 0 && completedCount < allsubCount;
 
  function handleTaskComplete() {
   if (!listitem || !taskitem) return;
@@ -40,26 +25,23 @@ function CheckBox({ checked, id, taskId, subId }) {
    return {
     ...list,
     tasks: list.tasks.map(task => {
-        if (task.taskId !== taskitem.taskId) return task;
+     if (task.taskId !== taskitem.taskId) return task;
 
-        const newCompleted = !task.completed;
+     const newCompleted = !task.completed;
 
-        return {
-          ...task,
-          completed: newCompleted,
-          subTasks: task.subTasks.map(sub => ({
-            ...sub,
-            completed: newCompleted
-          }))
-        };
-      })
-    
+     return {
+      ...task,
+      completed: newCompleted,
+      subTasks: task.subTasks.map(sub => ({
+       ...sub,
+       completed: newCompleted
+      }))
+     };
+    })
    };
   });
   setData(updatedData);
  }
-
-
 
  function handlesubTaskComplete() {
   if (!listitem || !taskitem) return;
@@ -79,11 +61,11 @@ function CheckBox({ checked, id, taskId, subId }) {
        : sub
      );
 
-     const allCompleted = 
-     updatedSubTasks.length >= 1 ?
-     updatedSubTasks.every(sub => sub.completed): false
+     const allCompleted =
+      updatedSubTasks.length >= 1
+       ? updatedSubTasks.every(sub => sub.completed)
+       : false;
 
-     
      return {
       ...task,
       completed: allCompleted,
@@ -108,8 +90,37 @@ function CheckBox({ checked, id, taskId, subId }) {
 
  return (
   <label className="custom-checkbox">
-   <input type="checkbox" checked={checked} onChange={checkChange} />
-   <span className="checkmark"></span>
+   {isIndeterminate ? (
+    <div
+     style={{
+      display: "block",
+      backgroundColor: "white",
+      position: "relative",
+      width: "25px",
+      height: "25px",
+      borderRadius: "50%",
+      overflow: "hidden",
+      border:'1px solid rgba(0,0,0,0.4)'
+     }}
+    >
+     <span
+     className="progress-fill"
+      style={{
+  display: "block",
+  width: `${getPercent}%`,
+  height: "100%",
+  backgroundColor: listitem.color,
+  borderRadius: "inherit",
+  transition: "width 0.35s ease-out",
+}}
+     ></span>
+    </div>
+   ) : (
+    <>
+     <input type="checkbox" checked={checked} onChange={checkChange} />
+     <span className="checkmark"></span>
+    </>
+   )}
   </label>
  );
 }
