@@ -47,7 +47,7 @@ export default function Dashboard() {
         {/*end of statCard setion*/}
 
         {/*task setion*/}
-        <TaskItem />
+          <TaskItem /> 
         {/*end of task setion*/}
 
         {/*fab section*/}
