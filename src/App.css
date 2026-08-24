@@ -305,6 +305,7 @@ page section
  height: 100vh;
  animation: fade 0.3s ease;
 }
+
 /* ==============
 dashboard page
 =============== */
@@ -1932,12 +1933,17 @@ Add task page
  margin-bottom: 20px;
 }
 
+/*
+option row
+*/
+
 .option-row {
  display: flex;
  justify-content: space-between;
  align-items: center;
  padding: 18px 0;
  border-top: 1px solid #f0f0f0;
+ position: relative;
 }
 .dt-option-row {
  display: flex;
@@ -1972,6 +1978,33 @@ Add task page
  border-radius: 50%;
 }
 
+.option-row-popup {
+ position: absolute;
+ max-width: 350px;
+ bottom: 70%;
+ background: white;
+ border-bottom: 2px solid #7c3aed;
+ right: 15px;
+ padding: 20px 15px;
+ padding-top: 10px;
+ border-radius: 12px;
+ box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.16);
+ z-index: 999;
+ transition: all 0.3s linear;
+ animation: fade 0.9s ease;
+}
+.row-popup-header {
+ font-size: 30px;
+ background: #7c3aed;
+ color: white;
+ font-weight: 500;
+ padding: 2px;
+ border-radius:3px;
+ opacity: 0.7;
+ display: block;
+ float: right;
+ margin-bottom: 5px;
+}
 @media (min-width: 776px) {
  .ad-task-container {
   /* border:1px solid red; */
@@ -2329,4 +2362,89 @@ Task Detail page
   transform: translateX(0);
   opacity: 1;
  }
+}
+
+/*
+Today page
+*/
+.week-calendar {
+ display: grid;
+ grid-template-columns: repeat(7, 1fr);
+ width: 100%;
+ margin: auto;
+}
+
+.week-day {
+ display: flex;
+ flex-direction: column;
+ width: 100%;
+ align-items: center;
+ gap: 8px;
+ border: none;
+ background: transparent;
+ cursor: pointer;
+ padding: 10px 4px;
+ border-radius: 12px;
+}
+
+.day-name {
+ font-size: 0.75rem;
+ opacity: 0.65;
+ color: black;
+}
+
+.day-number {
+ width: 38px;
+ aspect-ratio: 1;
+ display: grid;
+ place-items: center;
+ border-radius: 5px;
+ color: black;
+}
+
+.week-day.active .day-number {
+ background: #7c3aed;
+ color: white;
+}
+
+/*
+==============
+Today section 
+===============
+*/
+.today-cont {
+ transition: all 0.3s linear;
+ width: 100%;
+ padding: 10px;
+ user-select: none;
+ min-height: 100vh;
+ animation: fade 0.3s ease;
+ overflow-x: hidden;
+}
+
+.today-header {
+ width: 100%;
+ display: flex;
+ align-items: center;
+ padding: 5px;
+ margin-bottom: 15px;
+}
+.tdy-header {
+ font-size: 30px;
+ margin: auto;
+ color: #7c3aed;
+}
+
+.tdy-toggle-btn {
+ font-size: 24px;
+ cursor: pointer;
+}
+.tdy-content {
+ padding: 25px 15px;
+}
+.tdy-content-header {
+ color: #7c3aed;
+ font-size: 18px;
+ font-weight: 700;
+ opacity: 0.65;
 }

@@ -114,7 +114,7 @@ const handleKeyDown = (event) => {
       <TaskCard limitedListcard={false}       showSearchCount={true}
        />
      ) : (
-      <p className="myl-empty">No list Found... create new list </p>
+      <p className="search-count">No list Found... create new list </p>
      )}
     </div>
 

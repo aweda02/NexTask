@@ -7,6 +7,7 @@ import React, { useState } from "react";
 import { HiDotsVertical } from "react-icons/hi";
 import { PiDotsSixVerticalBold } from "react-icons/pi";
 import { OpenMenu } from "./FloatingButton";
+import { formatDayMonth } from "./Time";
 import "../App.css";
 function DescriptionItem({
  title,
@@ -16,6 +17,7 @@ function DescriptionItem({
  subId,
  date,
  time,
+ dueDate,
  completed,
  important,
  showTime,
@@ -27,29 +29,32 @@ function DescriptionItem({
  isMenuOpen,
  onMenuToggle,
  closeMenu,
- layout = "dashboard"
+ layout = "dashboard",
 }) {
- 
- 
  const { Data, setData } = useTaskContext();
- const listitem = Data.find(item => item.id === Number(id));
- const taskitem = listitem?.tasks.find(item => item.taskId === Number(taskid));
+ const listitem = Data.find((item) => item.id === Number(id));
+ const taskitem = listitem?.tasks.find(
+  (item) => item.taskId === Number(taskid),
+ );
 
  function handleTaskImportant() {
   if (!listitem || !taskitem) return;
-  const updatedData = Data.map(list => {
+  const updatedData = Data.map((list) => {
    if (list.id !== listitem.id) return list;
    return {
     ...list,
-    tasks: list.tasks.map(task =>
+    tasks: list.tasks.map((task) =>
      task.taskId === taskitem.taskId
       ? { ...task, important: !task.important }
-      : task
-    )
+      : task,
+    ),
    };
   });
   setData(updatedData);
  }
+
+ // const getDue = true;
+ const getDue = dueDate <= Date.now();
 
  return (
   <>
@@ -72,6 +77,7 @@ function DescriptionItem({
      )}
     </div>
    )}
+
    {layout === "description" && (
     <div className="dh-discription-item">
      <CheckBox checked={completed} />
@@ -111,12 +117,13 @@ function DescriptionItem({
      )}
     </div>
    )}
+
    {layout === "details" && (
     <div
      style={{
       textDecoration: completed ? "line-through" : "none",
       opacity: completed ? 0.55 : 1,
-      transition: "all 0.2s ease"
+      transition: "all 0.2s ease",
      }}
      className="dt-discription-item "
     >
@@ -138,14 +145,15 @@ function DescriptionItem({
      >
       <div>
        <h6>{title}</h6>
-       {showDate && <p style={{ color: color }}>{date}</p>}
+       {showDate && (
+        <p style={{ color: getDue ? "#DC2626" : color }}>
+         {!getDue ? formatDayMonth(date) : "Overdue !!!"}
+        </p>
+       )}
       </div>
      </NavLink>
-     
-     <div 
-     className="dt-star-icon-cont"
-     onClick={handleTaskImportant}
-     >
+
+     <div className="dt-star-icon-cont" onClick={handleTaskImportant}>
       {important ? (
        <span className="dt-star-icon">
         <FaStar className="dt-star" />
@@ -157,10 +165,9 @@ function DescriptionItem({
       )}
      </div>
 
-  
      <div className="dt-description-toggle">
       <HiDotsVertical
-       onClick={e => {
+       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
         onMenuToggle();
