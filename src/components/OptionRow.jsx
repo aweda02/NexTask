@@ -1,5 +1,4 @@
-import { FiChevronRight, FiX } from "react-icons/fi";
-import { useState } from "react";
+import { FiChevronRight } from "react-icons/fi";
 
 function OptionRow({
  icon,
@@ -10,42 +9,71 @@ function OptionRow({
  layout,
  color,
  click,
- choice,
+ setActivePopup,
+ popupId,
 }) {
- const [popUp, setPopup] = useState(false);
-
- function handleClick() {
-  setPopup(!popUp);
- }
-
  return (
   <>
    {layout === "add" && (
-    <div onClick={click ? handleClick : null} className="option-row">
+    <div
+     onClick={() => click && setActivePopup(popupId)}
+     className="option-row"
+    >
      <div className="option-left">
-      {icon}
+      <span
+       style={{
+        color: color,
+        backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9))`,
+        backgroundColor: color,
+        padding: "7px",
+        borderRadius: "5px",
+        fontSize: "18px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+       }}
+      >
+       {icon}
+      </span>
       <span>{title}</span>
      </div>
 
-     <div className="option-right">
-      {dot && <span className="dot"></span>}
-      <span>{value}</span>
-      {right && <FiChevronRight />}
+     <div
+      style={{
+       color: color,
+       backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9))`,
+       backgroundColor: color,
+      }}
+      className="option-right"
+     >
+      {dot && (
+       <span
+        style={{
+         backgroundColor:
+          value === "Medium"
+           ? "lightgreen"
+           : value === "High"
+             ? "red"
+             : "purple",
+        }}
+        className="dot"
+       ></span>
+      )}
+      <span>
+       {icon}
+       {" "}
+       {value}
+      </span>
+      {right && (
+       <FiChevronRight
+        size={24}
+        style={{
+         color: "gray",
+         padding:"5px",
+        }}
+       />
+      )}
      </div>
-     {popUp && (
-      <div
-       onClick={(e) => {
-        e.preventDefault();
-        e.stopPropagation();
-       }}
-       className="option-row-popup"
-      >
-       <span onClick={() => setPopup(false)} className="row-popup-header">
-        <FiX />
-       </span>
-       {choice}{" "}
-      </div>
-     )}
     </div>
    )}
 
@@ -57,9 +85,20 @@ function OptionRow({
      </div>
 
      <div className="dt-option-right">
-      {dot && <span style={{ backgroundColor: color }} className="dot"></span>}
+      {dot && (
+       <span
+        style={{
+         backgroundColor:
+          value === "Medium"
+           ? "lightgreen"
+           : value === "High"
+             ? "red"
+             : "purple",
+        }}
+        className="dot"
+       ></span>
+      )}
       <span>{value}</span>
-      {right && <FiChevronRight />}
      </div>
     </div>
    )}

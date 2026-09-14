@@ -7,7 +7,7 @@ import React, { useState } from "react";
 import { HiDotsVertical } from "react-icons/hi";
 import { PiDotsSixVerticalBold } from "react-icons/pi";
 import { OpenMenu } from "./FloatingButton";
-import { formatDayMonth } from "./Time";
+import { formatDayMonth, formatTime } from "./Time";
 import "../App.css";
 function DescriptionItem({
  title,
@@ -58,21 +58,36 @@ function DescriptionItem({
 
  return (
   <>
-   {/* delete modal*/}
    {layout === "dashboard" && (
     <div className="dh-discription-item">
      <CheckBox checked={completed} />
      <div>
       <div>
-       <h4>{title.length > 20 ? title.slice(0, 20) + " " + "..." : title}</h4>
-       {showcategory && <span>{category}</span>}
+       <h4>
+        {title.length > 12 ? title.slice(0, 13) + " " + "..." : title}
+        {showcategory && (
+         <span
+          style={{
+           color: color,
+           backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9))`,
+           backgroundColor: color,
+          }}
+         >
+          {category}
+         </span>
+        )}
+       </h4>
       </div>
-      {showTime && <p>{time}</p>}
+      {showTime && <p>{formatTime(time)}</p>}
      </div>
 
-     {important && (
+     {important ? (
       <span className="star-icon">
        <FaStar className="star" />
+      </span>
+     ) : (
+      <span className="star-icon">
+       <FaRegStar className="star2" />
       </span>
      )}
     </div>
@@ -150,34 +165,65 @@ function DescriptionItem({
          {!getDue ? formatDayMonth(date) : "Overdue !!!"}
         </p>
        )}
+       {showcategory && (
+        <p
+         style={{
+          opacity: "0.10",
+          backgroundColor: color,
+          padding: "2px 5px",
+         }}
+        >
+         {category}
+        </p>
+       )}
       </div>
      </NavLink>
-
-     <div className="dt-star-icon-cont" onClick={handleTaskImportant}>
-      {important ? (
-       <span className="dt-star-icon">
-        <FaStar className="dt-star" />
-       </span>
-      ) : (
-       <span className="dt-star-icon2">
-        <FaRegStar className="dt-star" />
-       </span>
-      )}
-     </div>
-
-     <div className="dt-description-toggle">
-      <HiDotsVertical
-       onClick={(e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        onMenuToggle();
+     {showTime ? (
+      <span
+       style={{
+        width: "50%",
+        fontSize: "12px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "flex-end",
        }}
-      />
+      >
+       {formatTime(time)}{" "}
+      </span>
+     ) : (
+      <>
+       <div className="dt-star-icon-cont" onClick={handleTaskImportant}>
+        {important ? (
+         <span className="dt-star-icon">
+          <FaStar className="dt-star" />
+         </span>
+        ) : (
+         <span className="dt-star-icon2">
+          <FaRegStar className="dt-star" />
+         </span>
+        )}
+       </div>
 
-      {isMenuOpen && (
-       <OpenMenu id={id} taskid={taskid} subId={subId} closeMenu={closeMenu} />
-      )}
-     </div>
+       <div className="dt-description-toggle">
+        <HiDotsVertical
+         onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          onMenuToggle();
+         }}
+        />
+
+        {isMenuOpen && (
+         <OpenMenu
+          id={id}
+          taskid={taskid}
+          subId={subId}
+          closeMenu={closeMenu}
+         />
+        )}
+       </div>
+      </>
+     )}
     </div>
    )}
   </>

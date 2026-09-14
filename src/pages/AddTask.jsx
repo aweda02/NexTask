@@ -9,13 +9,14 @@ import {
  FiFlag,
 } from "react-icons/fi";
 import { useParams } from "react-router-dom";
-import { Link } from "react-router-dom";
-import { saveData } from "../data/storage";
 import { useTaskContext } from "../context/TaskContext.jsx";
 import iconMap, { iconNames, iconsArr, colorsArr } from "../components/IconMap";
 import OptionRow from "../components/OptionRow";
 import Sidebar from "../components/Sidebar.jsx";
 import SelectCalendar from "../components/SelectCalendar.jsx";
+import Remainder from "../components/Remainder.jsx";
+import PrioritySelector from "../components/PrioritySelector.jsx";
+import Repeat from "../components/Repeat.jsx";
 import { useNavigate } from "react-router-dom";
 import { formatFullDateTime } from "../components/Time";
 import React, { useState } from "react";
@@ -67,7 +68,8 @@ function AddTask() {
  const [selectedColor, setSelectedColor] = useState(null);
  const [selectedIcon, setSelectedIcon] = useState(null);
  const [DueDate, setDueDate] = useState(null);
-
+ const [activePopup, setActivePopup] = useState(null);
+ const [priority, setPriority] = useState("Medium");
 
  const SelectedIcon = iconsArr[selectedIcon];
  // live preview arr
@@ -102,7 +104,7 @@ function AddTask() {
       textTransform: "capitalize",
      }}
     >
-     Live preview of single list item{" "}
+     Preview{" "}
     </h2>
     <div className="card">
      <span style={{ backgroundColor: list.color }}></span>
@@ -193,9 +195,8 @@ function AddTask() {
  const taskitem = listitem?.tasks.find(
   (item) => item.taskId === Number(taskId),
  );
-
  const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
-
+ 
  const newList = {
   id: Date.now(),
   title: list.title,
@@ -203,18 +204,7 @@ function AddTask() {
   icon: list.icon,
   tasks: [],
  };
- const newTask = {
-  taskId: Date.now(),
-  taskName: TaskItem.title,
-  taskDate: Date.now(),
-  dueDate: DueDate || tomorrow,
-  completed: false,
-  important: false,
-  priority: "medium",
-  taskDesc: TaskItem.description,
-  repeat: "Never",
-  subTasks: [],
- };
+
  const newsubTasks = {
   subTaskId: Date.now(),
   subTaskDesc: subTask.description,
@@ -232,6 +222,20 @@ function AddTask() {
  function addTask() {
   if (!listitem) return;
   if (!TaskItem.title.trim() || !TaskItem.description.trim()) return;
+
+  const newTask = {
+   taskId: Date.now(),
+   taskName: TaskItem.title,
+   taskDate: Date.now(),
+   dueDate: DueDate || tomorrow,
+   completed: false,
+   important: false,
+   priority: priority,
+   taskDesc: TaskItem.description,
+   repeat: "Never",
+   subTasks: [],
+  };
+
   const updatedData = Data.map((item) => {
    if (item.id !== listitem.id) return item;
    return {
@@ -302,10 +306,8 @@ function AddTask() {
 
      <FiCheck onClick={handleSave} size={28} color="#7c3aed" />
     </div>
-
     {/* live preview*/}
     {config.livePreview && <ListPreview list={list} />}
-
     {/* Title */}
     {config.showTitle && (
      <div className="field">
@@ -340,7 +342,6 @@ function AddTask() {
       />
      </div>
     )}
-
     {/* Description */}
     {config.showDescription && (
      <div className="field">
@@ -363,16 +364,14 @@ function AddTask() {
       />
      </div>
     )}
-
     {/* Options */}
     <div className="list-section">
      {/* List */}
      {config.showListSelector && (
       <OptionRow
        icon={<FiBriefcase />}
-       title="List"
-       value={listitem.title}
-       right={true}
+       title={listitem.title}
+       color={listitem.color}
        layout="add"
       />
      )}
@@ -390,39 +389,45 @@ function AddTask() {
 
      {type !== "list" && (
       <OptionRow
+       popupId="due-date"
        icon={<FiCalendar />}
        title="Due date"
-       value={ DueDate && (formatFullDateTime(DueDate)) || formatFullDateTime(tomorrow)}
+       value={
+        (DueDate && formatFullDateTime(DueDate)) || formatFullDateTime(tomorrow)
+       }
+       setActivePopup={setActivePopup}
        right={true}
        click={true}
-       choice={
-        <SelectCalendar
-         onSelectDate={(date) => {
-          setDueDate(date);
-         }}
-        />
-       }
        layout="add"
+       color="blue"
       />
      )}
      {/* Priority */}
      {config.showPriority && (
       <OptionRow
+       popupId="priority"
        icon={<FiFlag />}
        title="Priority"
-       value="Medium"
+       value={priority}
+       setActivePopup={setActivePopup}
        right={true}
+       click={true}
        layout="add"
+       color="orange"
        dot
       />
      )}
      {/* Reminder */}
      {type !== "list" && (
       <OptionRow
+       popupId="remainder"
        icon={<FiBell />}
        title="Reminder"
        value="None"
        right={true}
+       click={true}
+       setActivePopup={setActivePopup}
+       color="green"
        layout="add"
       />
      )}
@@ -430,21 +435,14 @@ function AddTask() {
      {/* Repeat */}
      {config.showRepeat && (
       <OptionRow
+       popupId="repeat"
        icon={<FiRefreshCw />}
        title="Repeat"
        value="Never"
        layout="add"
-       right={true}
-      />
-     )}
-
-     {/* Add Subtasks */}
-     {type === "task" && (
-      <OptionRow
-       icon={<FiTag />}
-       title="Add subtasks"
-       value=""
-       layout="add"
+       click={true}
+       setActivePopup={setActivePopup}
+       color="purple"
        right={true}
       />
      )}
@@ -455,7 +453,7 @@ function AddTask() {
        <OptionRow
         icon={"🎨"}
         title="Select Color"
-        layout="add"
+        layout="detail"
         value={colorsArr[selectedColor]}
        />
        <div className="color-filter-cont">
@@ -470,7 +468,7 @@ function AddTask() {
        <OptionRow
         icon={"📚"}
         title="Select an Icon"
-        layout="add"
+        layout="detail"
         value={SelectedIcon ? <SelectedIcon /> : "icon"}
        />
        <div className="color-filter-cont">
@@ -479,6 +477,85 @@ function AddTask() {
       </>
      )}
     </div>
+
+    {/* 
+    ================
+    option row popup
+    =================
+    */}
+    {activePopup && (
+     <div className="option-row-popup">
+      {/* header*/}
+      <div className="row-popup-header">
+       <h2>
+        {activePopup === "due-date" && (
+         <>
+          <FiCalendar size={24} />
+         </>
+        )}
+        {activePopup === "priority" && (
+         <>
+          <FiFlag size={24} />
+         </>
+        )}
+        {activePopup === "repeat" && (
+         <>
+          <FiRefreshCw size={24} />
+         </>
+        )}
+        {activePopup === "remainder" && (
+         <>
+          <FiBell size={24} />
+         </>
+        )}
+        {activePopup}
+       </h2>
+
+       <span onClick={() => setActivePopup(null)} className="row-popup-fix">
+        <FiX />
+       </span>
+      </div>
+
+      {/* content*/}
+      {activePopup === "due-date" && (
+       <SelectCalendar
+        onSelectDate={(date) => {
+         setDueDate(date);
+        }}
+       />
+      )}
+      {/* content*/}
+      {activePopup === "priority" && (
+       <PrioritySelector
+        onChange={(data) => {
+         setPriority(data.label);
+        }}
+       />
+      )}
+      {/* content*/}
+      {activePopup === "repeat" && (
+       <Repeat onChange={(value) => alert(value)} />
+      )}
+      {/* content*/}
+      {activePopup === "remainder" && (
+       <Remainder onChange={(value) => alert(value)} />
+      )}
+      {/* button */}
+      <div className="row-popup-btn-cont">
+       <button onClick={() => setActivePopup(null)} className="row-popup-btn">
+        Cancel
+       </button>
+       <button onClick={() => setActivePopup(null)} className="row-popup-btn2">
+        Save
+       </button>
+      </div>
+     </div>
+    )}
+    {/*
+      =======================
+      end of option row popup
+      =======================
+      */}
    </div>
   </div>
  );
